@@ -70,7 +70,7 @@ on:
 
 jobs:
   governance:
-    uses: sabiai/.github/.github/workflows/standard-check.yml@main
+    uses: stefanasemota/.github/.github/workflows/standard-check.yml@main
 GOV
     echo "  Applied Governance Hook to $REPO"
   fi

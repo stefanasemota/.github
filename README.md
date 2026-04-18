@@ -1,4 +1,4 @@
-# sabiai | Global Configuration Hub
+# stefanasemota | Global Configuration Hub
 
 This repository acts as the Global Configuration Hub for the entire organization.
 
@@ -14,4 +14,4 @@ Any issue or pull request templates defined here serve as the default for all ot
 This repository stores our **Symphony Governance** standards, parent hook scripts, and reusable GitHub Action workflows.
 
 ---
-*Maintained by sabiai Governance.*
+*Maintained by stefanasemota Governance.*
