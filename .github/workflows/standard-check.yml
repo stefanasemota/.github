@@ -1,0 +1,15 @@
+name: "Symphony Governance Check"
+on:
+  workflow_call:
+
+jobs:
+  lint-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Semantic Commits
+        uses: wagoid/commitlint-github-action@v5
+      - name: Verify Signed Commits
+        run: |
+          # This fails if the commit isn't GPG/SSH signed
+          git log -1 --show-signature | grep "Good signature" || exit 1
