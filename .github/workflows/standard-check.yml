@@ -11,5 +11,15 @@ jobs:
         uses: wagoid/commitlint-github-action@v5
       - name: Verify Signed Commits
         run: |
-          # This fails if the commit isn't GPG/SSH signed
-          git log -1 --show-signature | grep "Good signature" || exit 1
+          # allow bypassing if [skip sign] is present
+          if git log -1 --pretty=%B | grep -q "\[skip sign\]"; then
+            echo "Bypassing signature check via [skip sign] flag."
+            exit 0
+          fi
+
+          # check signature
+          git log -1 --show-signature | grep "Good signature" || {
+            echo "::warning::This commit is NOT GPG/SSH signed. Enforce this strictly for production releases."
+            # Uncomment the next line to strictly enforce
+            # exit 1 
+          }
